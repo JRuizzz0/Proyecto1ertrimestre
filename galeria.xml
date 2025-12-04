@@ -1,0 +1,53 @@
+<galeria xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="galeria.xsd">
+        
+ <elemento>
+    <titulo>Clair Obscur: Expedition 33</titulo>
+    <categoria>Juego por turnos</categoria>
+    <año>2025</año>
+    <descripcion>Un innovador RPG por turnos con mecánicas en tiempo real. Ambientado en un mundo inspirado en la Belle Époque, los jugadores lideran a la Expedición 33 en una misión desesperada para destruir a la Pintora y romper su ciclo de muerte.</descripcion>
+    <imagen>img/expedition33.jpg</imagen>
+ </elemento>
+ 
+
+  <elemento>
+    <titulo>Death Stranding 2: On The Beach</titulo>
+    <categoria>Mundo abierto</categoria>
+    <año>2025</año>
+    <descripcion>La secuela de la obra de Hideo Kojima. Sam Porter Bridges regresa para reconectar un mundo fracturado, enfrentándose a nuevas amenazas y explorando los misterios de la "playa" en una experiencia visual y narrativa impactante.</descripcion>
+    <imagen>img/death_stranding_2-1.jpg</imagen>
+  </elemento>
+
+  <elemento>
+    <titulo>Hades II</titulo>
+    <categoria>Roguelike</categoria>
+    <año>2025</año>
+    <descripcion>La secuela del aclamado roguelike de Supergiant Games. Juegas como Melinoë, la princesa del inframundo, quien debe desafiar al Titán del Tiempo con la ayuda de los dioses del Olimpo en una historia de brujería y combate fluido.</descripcion>
+    <imagen>img/hades_2.jpg</imagen>
+  </elemento>
+
+  <elemento>
+    <titulo>Hollow Knight: Silksong</titulo>
+    <categoria>Plataformas</categoria>
+    <año>2025</año>
+    <descripcion>La esperada secuela del clásico indie. Hornet, la princesa protectora de Hallownest, explora un nuevo reino gobernado por la seda y la canción, enfrentándose a enemigos letales con un sistema de combate acrobático y renovado.</descripcion>
+    <imagen>img/hollow_knight_silksong-2.jpg</imagen>
+  </elemento>
+
+  <elemento>
+    <titulo>Kingdom Come: Deliverance II</titulo>
+    <categoria>Mundo abierto</categoria>
+    <año>2025</año>
+    <descripcion>Un RPG medieval realista que continúa la historia de Henry de Skalitz. Ambientado en la Bohemia del siglo XV, ofrece un mundo abierto inmersivo, combate histórico auténtico y una narrativa profunda sobre venganza y redención.</descripcion>
+    <imagen>img/kcd2.jpg</imagen>
+  </elemento>
+
+  <elemento>
+    <titulo>Donkey Kong Bananza</titulo>
+    <categoria>Plataformas</categoria>
+    <año>2025</año>
+    <descripcion>El gran regreso de Donkey Kong en una nueva aventura de plataformas en 3D. Con un diseño de niveles creativo y vibrante, DK y compañía recorren islas exóticas para recuperar su reserva de plátanos de una nueva amenaza.</descripcion>
+    <imagen>img/donkey_kong_banaza-1.jpg</imagen>
+  </elemento>
+
+</galeria>

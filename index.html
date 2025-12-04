@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Galería de juegos</title>
+</head>
+<body>
+
+    <section id="encabezado">
+        <h1>Galería de juegos</h1>
+        <h3>Estos son los juegos del año:</h3>
+    </section>
+
+    <section id="controles">
+        <button id="cargar">Cargar galeria</button>
+        <input type="text" id="buscador" placeholder="Buscar por titulo:">
+        <select id="filtrarPorCategoria">
+            <option value="">Todas las categorias</option>
+        </select>
+    </section>
+
+    <hr>
+    <section id="contenedorJuegos"></section>
+
+    <section id="modal">
+        <button id="cerrar">Cerrar</button>
+        <div class="contenido">
+            <div class="encabezadoModal">
+                 <img src="" alt="Imagen" id="imgmodal">
+            </div>
+
+            <div class="bodyModal">
+                <h3 id="titulomodal"></h3>
+                <p id="descripcion"></p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let juegosGaleria = [];
+        
+        const btnCargar = document.getElementById("cargar");
+        const buscador = document.getElementById("buscador");
+        const filtrCategoria = document.getElementById("filtrarPorCategoria");
+        const modal = document.getElementById("modal");
+        const spanCerrar = document.getElementById("cerrar");
+        const contenedorJuegos = document.getElementById("contenedorJuegos");
+
+        btnCargar.addEventListener("click", cargarGaleria);
+        
+        function cargarGaleria(){
+            fetch("galeria.xml")
+            .then(response => response.text())
+            .then(str => {
+                const parser = new DOMParser();
+                const xmlDoc = parser.parseFromString(str, "text/xml");
+                procesarXML(xmlDoc);
+            });
+        }
+        
+        function procesarXML(xmlDoc){
+            juegosGaleria = [];
+            const elementos = xmlDoc.getElementsByTagName("elemento");
+            const ponerCategorias = new Set();
+
+            for(let el of elementos){
+                const titulo = el.getElementsByTagName("titulo")[0].textContent;
+                const categoria = el.getElementsByTagName("categoria")[0].textContent;
+                const año = el.getElementsByTagName("año")[0].textContent;
+                const descripcion = el.getElementsByTagName("descripcion")[0].textContent;
+                const imagen = el.getElementsByTagName("imagen")[0].textContent;
+
+                juegosGaleria.push({titulo, categoria, año, descripcion, imagen});
+                ponerCategorias.add(categoria);
+            }
+
+            llenarSelect(ponerCategorias);
+            mostrarJuegos(juegosGaleria);
+        }
+
+        function llenarSelect(categorias){
+            filtrCategoria.innerHTML = `<option value="">Todas las categorias</option>`
+            categorias.forEach(cat =>{
+                const option = document.createElement("option");
+                option.value = cat;
+                option.textContent = cat;
+                filtrCategoria.appendChild(option);
+            });
+        }
+
+        function mostrarJuegos(listaJuegos){
+            contenedorJuegos.innerHTML = "";
+
+            listaJuegos.forEach(juego => {
+                const div = document.createElement("div");
+                div.innerHTML = `<h3>${juego.titulo}</h3><p>Categoría: ${juego.categoria}</p>`;
+                div.addEventListener("click", () => abrirModal(juego));
+                contenedorJuegos.appendChild(div);
+            });
+        }
+
+        function filtrar() {
+            const texto = buscador.value.toLowerCase();
+            const cat = filtrCategoria.value;
+
+            const filtrados = juegosGaleria.filter(juego => {
+                const cumpleTexto = juego.titulo.toLowerCase().includes(texto);
+                const cumpleCat = cat === "" || juego.categoria === cat;
+                return cumpleTexto && cumpleCat;
+            });
+
+            mostrarJuegos(filtrados);
+        }
+
+        buscador.addEventListener("input", filtrar);
+        filtrCategoria.addEventListener("change", filtrar);
+
+        function abrirModal(juego){
+            document.getElementById("imgmodal").src = juego.imagen;
+            document.getElementById("titulomodal").textContent = juego.titulo;
+            document.getElementById("descripcion").textContent = juego.descripcion;
+            modal.style.display = "block";
+        }
+
+        spanCerrar.onclick = function() {
+            modal.style.display = "none";
+        }
+    </script>
+
+</body>
+</html>
