@@ -33,6 +33,8 @@
 
             <div class="bodyModal">
                 <h3 id="titulomodal"></h3>
+                <p id="categoriamodal"></p>
+                <p id="añomodal"></p>
                 <p id="descripcion"></p>
             </div>
         </div>
@@ -95,7 +97,7 @@
 
             listaJuegos.forEach(juego => {
                 const div = document.createElement("div");
-                div.innerHTML = `<h3>${juego.titulo}</h3><p>Categoría: ${juego.categoria}</p>`;
+                div.innerHTML = `<h3>${juego.titulo}</h3>`;
                 div.addEventListener("click", () => abrirModal(juego));
                 contenedorJuegos.appendChild(div);
             });
@@ -121,6 +123,8 @@
             document.getElementById("imgmodal").src = juego.imagen;
             document.getElementById("titulomodal").textContent = juego.titulo;
             document.getElementById("descripcion").textContent = juego.descripcion;
+            document.getElementById("añomodal").textContent = juego.año;
+            document.getElementById("categoriamodal").textContent = juego.categoria;
             modal.style.display = "block";
         }
 
